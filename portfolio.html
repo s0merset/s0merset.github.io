@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="matrix">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[ dev.portfolio ] :: home</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Tahoma&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   THEME DEFINITIONS
+═══════════════════════════════════════════════ */
+
+/* ── MATRIX TERMINAL (default) ── */
+[data-theme="matrix"] {
+  --bg:           #0a0a0f;
+  --bg2:          #000000;
+  --panel:        #0f0f1a;
+  --panel2:       #12121f;
+  --panel-title:  linear-gradient(90deg,#1c1c3a,#0f0f1a);
+  --accent:       #00ff41;
+  --accent-dim:   #00aa2b;
+  --accent2:      #ff6600;
+  --accent3:      #00aaff;
+  --highlight:    #ffff00;
+  --text:         #c8c8d4;
+  --text-dim:     #7878a0;
+  --border-tl:    #5a5a8a;
+  --border-br:    #000008;
+  --border-mid:   #3a3a5c;
+  --danger:       #ff3333;
+  --body-font:    'VT323', monospace;
+  --title-font:   'Press Start 2P', monospace;
+  --body-size:    20px;
+  --scanlines:    1;
+  --border-style: raised;
+  --badge-bg:     rgba(0,170,255,0.10);
+  --badge-border: rgba(0,170,255,0.30);
+  --badge-color:  #00aaff;
+  --btn-bg:       #1a1a2e;
+  --skill-fill:   repeating-linear-gradient(90deg,#00ff41 0px,#00ff41 6px,#00aa2b 6px,#00aa2b 8px);
+  --skill-glow:   rgba(0,255,65,0.5);
+  --title-text:   "[ DEV.PORTFOLIO ]";
+  --nav-active-bg:#00ff41;
+  --nav-active-fg:#000;
+  --link-color:   #00ff41;
+  --tag-border:   #ff6600;
+  --tag-color:    #ff6600;
+  --exp-border:   #ff6600;
+  --contact-hover:rgba(0,255,65,0.06);
+}
+
+/* ── WINAMP ── */
+[data-theme="winamp"] {
+  --bg:           #1a1a1a;
+  --bg2:          #000000;
+  --panel:        #232323;
+  --panel2:       #1e1e1e;
+  --panel-title:  linear-gradient(90deg,#2d6b2d,#1a3a1a);
+  --accent:       #75e83a;
+  --accent-dim:   #4aaa20;
+  --accent2:      #e8a020;
+  --accent3:      #3ab4e8;
+  --highlight:    #e8e83a;
+  --text:         #d4d4a0;
+  --text-dim:     #707050;
+  --border-tl:    #606040;
+  --border-br:    #080808;
+  --border-mid:   #404030;
+  --danger:       #e83a3a;
+  --body-font:    'VT323', monospace;
+  --title-font:   'Press Start 2P', monospace;
+  --body-size:    20px;
+  --scanlines:    0;
+  --badge-bg:     rgba(58,180,232,0.10);
+  --badge-border: rgba(58,180,232,0.30);
+  --badge-color:  #3ab4e8;
+  --btn-bg:       #2a2a1a;
+  --skill-fill:   repeating-linear-gradient(90deg,#75e83a 0px,#75e83a 6px,#4aaa20 6px,#4aaa20 8px);
+  --skill-glow:   rgba(117,232,58,0.5);
+  --nav-active-bg:#75e83a;
+  --nav-active-fg:#000;
+  --link-color:   #75e83a;
+  --tag-border:   #e8a020;
+  --tag-color:    #e8a020;
+  --exp-border:   #e8a020;
+  --contact-hover:rgba(117,232,58,0.06);
+}
+
+/* ── NETSCAPE NAVIGATOR ── */
+[data-theme="netscape"] {
+  --bg:           #c0c0c0;
+  --bg2:          #ffffff;
+  --panel:        #d4d0c8;
+  --panel2:       #ffffff;
+  --panel-title:  linear-gradient(90deg,#000080,#1084d0);
+  --accent:       #000080;
+  --accent-dim:   #0000aa;
+  --accent2:      #cc3300;
+  --accent3:      #006600;
+  --highlight:    #ffff00;
+  --text:         #000000;
+  --text-dim:     #444444;
+  --border-tl:    #ffffff;
+  --border-br:    #808080;
+  --border-mid:   #a0a0a0;
+  --danger:       #cc0000;
+  --body-font:    'Times New Roman', serif;
+  --title-font:   Arial, sans-serif;
+  --body-size:    16px;
+  --scanlines:    0;
+  --badge-bg:     #e8e8ff;
+  --badge-border: #000080;
+  --badge-color:  #000080;
+  --btn-bg:       #d4d0c8;
+  --skill-fill:   linear-gradient(90deg,#000080,#1084d0);
+  --skill-glow:   rgba(0,0,128,0);
+  --nav-active-bg:#000080;
+  --nav-active-fg:#ffffff;
+  --link-color:   #0000cc;
+  --tag-border:   #cc3300;
+  --tag-color:    #cc3300;
+  --exp-border:   #000080;
+  --contact-hover:#e8e8ff;
+}
+
+/* ── GEOCITIES / EARLY MOZILLA ── */
+[data-theme="geocities"] {
+  --bg:           #000033;
+  --bg2:          #000022;
+  --panel:        #000044;
+  --panel2:       #000055;
+  --panel-title:  linear-gradient(90deg,#440044,#220022);
+  --accent:       #ff00ff;
+  --accent-dim:   #cc00cc;
+  --accent2:      #00ffff;
+  --accent3:      #ffff00;
+  --highlight:    #ff6600;
+  --text:         #ffffff;
+  --text-dim:     #aaaacc;
+  --border-tl:    #8800aa;
+  --border-br:    #220022;
+  --border-mid:   #440066;
+  --danger:       #ff0000;
+  --body-font:    'Comic Sans MS', 'Comic Sans', cursive;
+  --title-font:   Impact, 'Arial Black', sans-serif;
+  --body-size:    18px;
+  --scanlines:    0;
+  --badge-bg:     rgba(0,255,255,0.10);
+  --badge-border: rgba(0,255,255,0.50);
+  --badge-color:  #00ffff;
+  --btn-bg:       #220033;
+  --skill-fill:   linear-gradient(90deg,#ff00ff,#00ffff,#ffff00);
+  --skill-glow:   rgba(255,0,255,0.6);
+  --nav-active-bg:#ff00ff;
+  --nav-active-fg:#000;
+  --link-color:   #ff00ff;
+  --tag-border:   #00ffff;
+  --tag-color:    #00ffff;
+  --exp-border:   #ff00ff;
+  --contact-hover:rgba(255,0,255,0.08);
+}
+
+/* ═══════════════════════════════════════════════
+   BASE STYLES (use CSS variables throughout)
+═══════════════════════════════════════════════ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* SCANLINES — only for matrix */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0,0,0,0.09) 2px, rgba(0,0,0,0.09) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+[data-theme="matrix"] body::before { opacity: 1; }
+
+/* ── THEME SWITCHER BAR ── */
+.theme-bar {
+  background: var(--bg2);
+  border-bottom: 2px solid var(--accent);
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.theme-label {
+  padding: 6px 12px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--border-mid);
+  flex-shrink: 0;
+}
+
+.theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: none;
+  border-right: 1px solid var(--border-mid);
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--body-font);
+  font-size: 16px;
+  color: var(--text-dim);
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.theme-btn:hover { background: rgba(128,128,128,0.15); color: var(--text); }
+.theme-btn.active { background: var(--accent); color: var(--bg2); font-weight: bold; }
+.theme-btn .swatch {
+  width: 12px; height: 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(255,255,255,0.2);
+  flex-shrink: 0;
+}
+
+/* MARQUEE BAR */
+.marquee-bar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--accent-dim);
+  padding: 4px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-inner {
+  display: inline-block;
+  animation: marquee 30s linear infinite;
+  color: var(--accent);
+  font-family: var(--body-font);
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+@keyframes marquee { 0%{transform:translateX(100vw)} 100%{transform:translateX(-100%)} }
+
+/* WRAPPER */
+.wrapper { max-width: 980px; margin: 0 auto; padding: 0 12px 40px; }
+
+/* HEADER */
+header { padding: 20px 0 12px; display: flex; flex-direction: column; gap: 10px; }
+
+.site-title-row { display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+
+.ascii-logo {
+  color: var(--accent);
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  line-height: 1.1;
+  text-shadow: 0 0 8px var(--accent-dim);
+  white-space: pre;
+  flex-shrink: 0;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+/* Netscape: replace ASCII with wordmark style */
+[data-theme="netscape"] .ascii-logo {
+  font-family: Arial, sans-serif;
+  font-size: 34px;
+  font-weight: bold;
+  text-shadow: none;
+  line-height: 1.2;
+  color: #000080;
+}
+
+/* Geocities: rainbow ascii */
+[data-theme="geocities"] .ascii-logo {
+  text-shadow: 0 0 12px #ff00ff, 0 0 24px #00ffff;
+  animation: rainbowGlow 2s ease-in-out infinite alternate;
+}
+@keyframes rainbowGlow {
+  from { color: #ff00ff; text-shadow: 0 0 10px #ff00ff; }
+  to   { color: #00ffff; text-shadow: 0 0 10px #00ffff; }
+}
+
+.header-info { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+
+.site-name {
+  font-family: var(--title-font);
+  font-size: 11px;
+  color: var(--accent);
+  text-shadow: 0 0 12px var(--accent), 0 0 24px rgba(128,128,128,0.2);
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+[data-theme="netscape"] .site-name { font-size: 22px; font-weight: bold; text-shadow: none; letter-spacing: 0; }
+[data-theme="geocities"] .site-name { font-size: 22px; letter-spacing: 2px; }
+
+.tagline { font-size: 20px; color: var(--text-dim); }
+.tagline span { color: var(--accent2); }
+[data-theme="netscape"] .tagline { font-size: 14px; }
+
+.blink { animation: blink 1s step-end infinite; color: var(--accent); }
+@keyframes blink { 50%{opacity:0} }
+
+/* NAV */
+nav { display: flex; gap: 0; border: 1px solid var(--border-mid); width: fit-content; margin-bottom: 4px; }
+nav a {
+  display: inline-block;
+  padding: 5px 14px;
+  font-family: var(--body-font);
+  font-size: 18px;
+  color: var(--text);
+  text-decoration: none;
+  border-right: 1px solid var(--border-mid);
+  background: var(--panel);
+  transition: background 0.1s, color 0.1s;
+  border-top: 1px solid var(--border-tl);
+  border-left: 1px solid var(--border-tl);
+}
+nav a:last-child { border-right: none; }
+nav a:hover, nav a.active { background: var(--nav-active-bg); color: var(--nav-active-fg); }
+
+[data-theme="netscape"] nav a { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; }
+[data-theme="geocities"] nav a { font-family: Impact, sans-serif; letter-spacing: 1px; }
+
+/* STATUS BAR */
+.status-bar {
+  display: flex; gap: 14px; align-items: center;
+  padding: 5px 10px;
+  background: var(--panel);
+  border: 1px solid var(--border-mid);
+  border-top-color: var(--border-br);
+  border-left-color: var(--border-br);
+  border-right-color: var(--border-tl);
+  border-bottom-color: var(--border-tl);
+  font-size: 16px; color: var(--text-dim); flex-wrap: wrap;
+  transition: background 0.3s;
+}
+.status-bar .sep { color: var(--border-mid); }
+.status-bar .online { color: var(--accent); }
+.status-bar .hit { color: var(--highlight); }
+
+/* WINAMP: add LCD-style top bar */
+[data-theme="winamp"] .status-bar {
+  background: #1a2a1a;
+  border-color: #2a4a2a;
+  font-family: 'VT323', monospace;
+}
+
+/* NETSCAPE: windows chrome style */
+[data-theme="netscape"] .status-bar {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  background: #d4d0c8;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+}
+
+/* MAIN GRID */
+.main-grid { display: grid; grid-template-columns: 200px 1fr; gap: 8px; margin-top: 8px; }
+
+/* PANEL */
+.panel {
+  background: var(--panel);
+  border-top: 2px solid var(--border-tl);
+  border-left: 2px solid var(--border-tl);
+  border-right: 2px solid var(--border-br);
+  border-bottom: 2px solid var(--border-br);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+[data-theme="netscape"] .panel {
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  box-shadow: 1px 1px 0 #000;
+}
+
+[data-theme="geocities"] .panel {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 8px var(--accent-dim), inset 0 0 20px rgba(255,0,255,0.03);
+}
+
+[data-theme="winamp"] .panel {
+  border-color: #505030 #101008 #101008 #505030;
+}
+
+.panel-title {
+  background: var(--panel-title);
+  border-bottom: 1px solid var(--border-mid);
+  padding: 5px 10px;
+  font-family: var(--title-font);
+  font-size: 8px;
+  color: var(--accent);
+  letter-spacing: 1px;
+  display: flex; align-items: center; gap: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+
+[data-theme="netscape"] .panel-title {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0;
+}
+
+[data-theme="geocities"] .panel-title {
+  background: linear-gradient(90deg, #440044, #660066, #440044);
+  color: #ff00ff;
+  font-family: Impact, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px #ff00ff;
+}
+
+[data-theme="winamp"] .panel-title {
+  background: linear-gradient(90deg, #1a3a1a, #0a180a);
+  color: #75e83a;
+}
+
+.panel-title .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-r { background: #ff5f56; }
+.dot-y { background: #ffbd2e; }
+.dot-g { background: #27c93f; }
+
+[data-theme="netscape"] .panel-title .dot,
+[data-theme="geocities"] .panel-title .dot { display: none; }
+
+.panel-body { padding: 10px 12px; }
+
+/* SIDEBAR */
+.sidebar { display: flex; flex-direction: column; gap: 8px; }
+
+/* AVATAR */
+.avatar-box { text-align: center; padding: 16px 10px; }
+.pixel-avatar { width: 80px; height: 80px; margin: 0 auto 10px; display: block; image-rendering: pixelated; }
+.dev-name { font-family: var(--title-font); font-size: 7px; color: var(--accent); margin-bottom: 4px; }
+.dev-role { font-size: 17px; color: var(--accent2); }
+.dev-loc { font-size: 16px; color: var(--text-dim); margin-top: 2px; }
+
+[data-theme="netscape"] .dev-name { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; }
+[data-theme="geocities"] .dev-name { font-family: Impact, sans-serif; font-size: 12px; letter-spacing: 2px; }
+
+/* WINAMP SPECIFIC: LCD display */
+.winamp-lcd {
+  display: none;
+  background: #0a1a0a;
+  border: 1px inset #2a4a2a;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: #75e83a;
+  text-shadow: 0 0 4px #75e83a;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.winamp-lcd-scroll { display: inline-block; animation: winampScroll 8s linear infinite; }
+@keyframes winampScroll { 0%{transform:translateX(160px)} 100%{transform:translateX(-100%)} }
+[data-theme="winamp"] .winamp-lcd { display: block; }
+
+/* WINAMP VISUALIZER BARS */
+.winamp-viz {
+  display: none;
+  gap: 2px;
+  align-items: flex-end;
+  height: 30px;
+  padding: 0 12px;
+  margin-bottom: 4px;
+}
+[data-theme="winamp"] .winamp-viz { display: flex; }
+.viz-bar {
+  flex: 1;
+  background: var(--accent);
+  box-shadow: 0 0 4px var(--accent);
+  animation: vizPulse 0.4s ease-in-out infinite alternate;
+}
+.viz-bar:nth-child(odd)  { animation-duration: 0.3s; }
+.viz-bar:nth-child(3n)   { animation-duration: 0.5s; }
+.viz-bar:nth-child(4n)   { animation-duration: 0.25s; }
+@keyframes vizPulse { from{height:4px} to{height:100%} }
+.viz-bar:nth-child(1)  { animation-delay: 0.00s; }
+.viz-bar:nth-child(2)  { animation-delay: 0.05s; }
+.viz-bar:nth-child(3)  { animation-delay: 0.10s; }
+.viz-bar:nth-child(4)  { animation-delay: 0.15s; }
+.viz-bar:nth-child(5)  { animation-delay: 0.08s; }
+.viz-bar:nth-child(6)  { animation-delay: 0.12s; }
+.viz-bar:nth-child(7)  { animation-delay: 0.03s; }
+.viz-bar:nth-child(8)  { animation-delay: 0.18s; }
+.viz-bar:nth-child(9)  { animation-delay: 0.06s; }
+.viz-bar:nth-child(10) { animation-delay: 0.14s; }
+.viz-bar:nth-child(11) { animation-delay: 0.09s; }
+.viz-bar:nth-child(12) { animation-delay: 0.20s; }
+
+/* GEOCITIES: STARS */
+.geo-stars {
+  display: none;
+  text-align: center;
+  font-size: 20px;
+  letter-spacing: 4px;
+  margin-bottom: 6px;
+  animation: starsBlink 1.5s step-end infinite;
+}
+[data-theme="geocities"] .geo-stars { display: block; }
+@keyframes starsBlink { 50%{opacity:0.3} }
+
+/* NETSCAPE: under construction gif substitute */
+.netscape-uc {
+  display: none;
+  text-align: center;
+  border: 2px inset #a0a0a0;
+  padding: 6px;
+  background: #ffff99;
+  color: #cc0000;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  animation: nsFlash 1s step-end infinite;
+}
+[data-theme="netscape"] .netscape-uc { display: block; }
+@keyframes nsFlash { 50%{background:#ffeeee} }
+
+/* SIDEBAR MENU */
+.side-menu { list-style: none; }
+.side-menu li { border-bottom: 1px solid var(--border-mid); }
+.side-menu li:last-child { border-bottom: none; }
+.side-menu a {
+  display: block; padding: 6px 12px;
+  color: var(--text); text-decoration: none;
+  font-size: 18px; transition: background 0.1s;
+}
+.side-menu a:hover { background: var(--contact-hover); color: var(--accent); }
+.side-menu a::before { content: '> '; color: var(--accent-dim); }
+
+[data-theme="netscape"] .side-menu a { font-family: Arial, sans-serif; font-size: 13px; color: #0000cc; text-decoration: underline; }
+[data-theme="netscape"] .side-menu a::before { content: '• '; color: #000080; }
+[data-theme="geocities"] .side-menu a::before { content: '★ '; color: var(--accent2); }
+
+/* SKILL BARS */
+.skill-item { margin-bottom: 8px; }
+.skill-label { display: flex; justify-content: space-between; font-size: 16px; margin-bottom: 3px; }
+.skill-label span:first-child { color: var(--text); }
+.skill-label span:last-child  { color: var(--accent2); }
+.skill-track {
+  height: 10px; background: var(--bg2);
+  border: 1px solid var(--border-mid);
+  overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  background: var(--skill-fill);
+  box-shadow: 0 0 6px var(--skill-glow);
+  animation: fillIn 1.2s ease-out both;
+}
+@keyframes fillIn { from{width:0!important} }
+
+/* CONTENT COL */
+.content-col { display: flex; flex-direction: column; gap: 8px; }
+
+/* TERMINAL HERO */
+.terminal-hero { font-size: 18px; line-height: 1.6; }
+.terminal-hero .prompt { color: var(--accent-dim); }
+.terminal-hero .cmd    { color: var(--highlight); }
+.terminal-hero .out    { color: var(--text); padding-left: 12px; }
+.terminal-hero .out-accent { color: var(--accent2); }
+.terminal-hero .out-blue   { color: var(--accent3); }
+
+[data-theme="netscape"] .terminal-hero {
+  font-family: 'Times New Roman', serif;
+  font-size: 14px;
+}
+[data-theme="netscape"] .terminal-hero .prompt { color: #006600; font-weight: bold; }
+[data-theme="netscape"] .terminal-hero .cmd    { color: #000080; font-weight: bold; }
+[data-theme="netscape"] .terminal-hero .out    { color: #000000; }
+[data-theme="geocities"] .terminal-hero { font-family: 'Comic Sans MS', cursive; font-size: 16px; }
+
+/* NETSCAPE ABOUT BOX */
+[data-theme="netscape"] .terminal-hero-wrap {
+  border: 2px inset #a0a0a0;
+  background: #ffffff;
+  padding: 12px;
+  font-family: 'Times New Roman', serif;
+  font-size: 14px;
+  color: #000;
+}
+[data-theme="netscape"] .terminal-hero-wrap h2 {
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  color: #000080;
+  border-bottom: 2px solid #000080;
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+}
+[data-theme="netscape"] .terminal-hero-wrap hr {
+  border: 1px inset #a0a0a0;
+  margin: 10px 0;
+}
+
+/* PROJECTS GRID */
+.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.project-card {
+  background: var(--panel2);
+  border-top: 2px solid var(--border-tl);
+  border-left: 2px solid var(--border-tl);
+  border-right: 2px solid var(--border-br);
+  border-bottom: 2px solid var(--border-br);
+  padding: 10px 12px;
+  transition: background 0.3s;
+}
+
+[data-theme="netscape"] .project-card {
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  box-shadow: 1px 1px 0 #000;
+}
+
+[data-theme="geocities"] .project-card {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 6px var(--accent-dim);
+}
+
+.project-tag {
+  display: inline-block;
+  background: var(--bg2);
+  border: 1px solid var(--tag-border);
+  color: var(--tag-color);
+  font-size: 14px; padding: 1px 6px; margin-bottom: 6px;
+}
+
+[data-theme="netscape"] .project-tag {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  background: #ffffcc;
+  border: 1px solid #cc3300;
+}
+
+.project-name {
+  font-family: var(--title-font);
+  font-size: 7.5px;
+  color: var(--accent);
+  margin-bottom: 6px; line-height: 1.6;
+  transition: color 0.3s;
+}
+
+[data-theme="netscape"] .project-name {
+  font-size: 14px; font-weight: bold; color: #000080; font-family: Arial, sans-serif;
+}
+[data-theme="geocities"] .project-name {
+  font-size: 14px; font-family: Impact, sans-serif; letter-spacing: 1px;
+  text-shadow: 0 0 8px var(--accent);
+}
+
+.project-desc { font-size: 17px; color: var(--text); margin-bottom: 8px; line-height: 1.4; }
+[data-theme="netscape"] .project-desc { font-size: 13px; font-family: 'Times New Roman', serif; }
+
+.project-stack { display: flex; flex-wrap: wrap; gap: 4px; }
+.badge {
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--badge-color);
+  font-size: 13px; padding: 1px 6px;
+  transition: background 0.3s;
+}
+
+[data-theme="netscape"] .badge {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  background: #e8e8ff;
+  border: 1px solid #000080;
+  color: #000080;
+}
+
+.project-links { display: flex; gap: 8px; margin-top: 8px; }
+.btn {
+  font-family: var(--body-font);
+  font-size: 16px;
+  padding: 3px 10px;
+  text-decoration: none;
+  display: inline-block;
+  border-top: 2px solid var(--border-tl);
+  border-left: 2px solid var(--border-tl);
+  border-right: 2px solid var(--border-br);
+  border-bottom: 2px solid var(--border-br);
+  cursor: pointer;
+  background: var(--btn-bg);
+  color: var(--text);
+  transition: filter 0.1s;
+}
+.btn:hover { filter: brightness(1.3); color: var(--accent); }
+.btn-green {
+  background: var(--accent);
+  color: var(--bg2) !important;
+  border-top-color: var(--accent-dim);
+  border-left-color: var(--accent-dim);
+}
+
+[data-theme="netscape"] .btn {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  background: #d4d0c8;
+  color: #000000;
+  padding: 3px 10px;
+}
+[data-theme="netscape"] .btn-green { background: #000080; color: #ffffff !important; border-color: #0000cc #00004a #00004a #0000cc; }
+
+/* EXPERIENCE */
+.exp-item { border-left: 3px solid var(--exp-border); padding: 6px 0 6px 14px; margin-bottom: 14px; }
+.exp-item:last-child { margin-bottom: 0; }
+.exp-title { font-family: var(--title-font); font-size: 7.5px; color: var(--accent2); margin-bottom: 4px; line-height: 1.7; }
+.exp-company { font-size: 18px; color: var(--accent3); margin-bottom: 2px; }
+.exp-date { font-size: 15px; color: var(--text-dim); margin-bottom: 5px; }
+.exp-desc { font-size: 17px; color: var(--text); line-height: 1.45; }
+
+[data-theme="netscape"] .exp-title { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; color: #cc3300; }
+[data-theme="netscape"] .exp-company { font-family: Arial, sans-serif; font-size: 14px; color: #000080; font-weight: bold; }
+[data-theme="netscape"] .exp-date { font-family: 'Times New Roman', serif; font-size: 12px; font-style: italic; }
+[data-theme="netscape"] .exp-desc { font-family: 'Times New Roman', serif; font-size: 14px; }
+
+/* TOOLS GRID */
+.tools-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-chip {
+  background: var(--bg2);
+  border-top: 1px solid var(--border-tl);
+  border-left: 1px solid var(--border-tl);
+  border-right: 1px solid var(--border-br);
+  border-bottom: 1px solid var(--border-br);
+  padding: 4px 10px;
+  font-size: 17px; color: var(--text);
+  display: flex; align-items: center; gap: 5px;
+  transition: background 0.3s;
+}
+.tool-chip:hover { color: var(--highlight); cursor: default; }
+
+[data-theme="netscape"] .tool-chip {
+  font-family: Arial, sans-serif; font-size: 12px;
+  border: 2px solid; border-color: #ffffff #808080 #808080 #ffffff;
+  background: #d4d0c8;
+  color: #000000;
+}
+[data-theme="geocities"] .tool-chip {
+  border-color: var(--accent);
+  box-shadow: 0 0 4px var(--accent-dim);
+}
+
+/* CONTACT */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.contact-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: var(--panel2);
+  border-top: 2px solid var(--border-tl);
+  border-left: 2px solid var(--border-tl);
+  border-right: 2px solid var(--border-br);
+  border-bottom: 2px solid var(--border-br);
+  color: var(--text); text-decoration: none;
+  font-size: 18px; transition: background 0.1s;
+}
+.contact-link:hover { background: var(--contact-hover); color: var(--accent); }
+.contact-link .icon { font-size: 22px; }
+.contact-link .label { font-size: 14px; color: var(--text-dim); display: block; }
+
+[data-theme="netscape"] .contact-link {
+  font-family: Arial, sans-serif; font-size: 13px;
+  border: 2px solid; border-color: #ffffff #808080 #808080 #ffffff;
+  background: #d4d0c8; color: #0000cc;
+}
+[data-theme="netscape"] .contact-link:hover { background: #e8e8ff; }
+[data-theme="netscape"] .contact-link .label { color: #444; }
+[data-theme="geocities"] .contact-link { border-color: var(--accent); box-shadow: 0 0 4px var(--accent-dim); }
+
+/* UNDER CONSTRUCTION / BADGES */
+.uc-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: repeating-linear-gradient(-45deg,#1a1100,#1a1100 8px,#2a1f00 8px,#2a1f00 16px);
+  border: 2px solid var(--highlight);
+  padding: 4px 12px; font-size: 15px;
+  color: var(--highlight); margin-top: 6px;
+}
+[data-theme="netscape"] .uc-badge { background: #ffff99; border: 2px inset #a0a0a0; color: #cc0000; font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; }
+[data-theme="winamp"] .uc-badge { background: repeating-linear-gradient(-45deg,#0a180a,#0a180a 8px,#1a2a1a 8px,#1a2a1a 16px); border-color: #75e83a; color: #75e83a; }
+[data-theme="geocities"] .uc-badge { background: repeating-linear-gradient(-45deg,#110022,#110022 8px,#220033 8px,#220033 16px); border-color: #ff00ff; color: #ff00ff; font-family: Impact, sans-serif; text-shadow: 0 0 8px #ff00ff; animation: geoUcBlink 0.8s step-end infinite; }
+@keyframes geoUcBlink { 50%{border-color:#00ffff; color:#00ffff; text-shadow: 0 0 8px #00ffff;} }
+
+.blink-icon { animation: blink 0.6s step-end infinite; }
+
+/* COUNTER */
+.counter-display { display: inline-flex; gap: 2px; margin-top: 2px; }
+.counter-digit {
+  background: var(--bg2);
+  border: 1px solid var(--border-mid);
+  color: var(--danger);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px; padding: 2px 4px;
+  text-shadow: 0 0 5px var(--danger);
+  min-width: 18px; text-align: center;
+}
+[data-theme="netscape"] .counter-digit { font-family: Arial, sans-serif; font-size: 12px; background: #000000; color: #ff0000; text-shadow: none; border-color: #555; }
+[data-theme="geocities"] .counter-digit { color: #ff00ff; text-shadow: 0 0 6px #ff00ff; border-color: #440066; }
+
+/* GEOCITIES EXTRAS */
+.geo-rainbow-hr {
+  height: 4px;
+  background: linear-gradient(90deg,#ff0000,#ff8800,#ffff00,#00ff00,#0000ff,#8800ff,#ff00ff);
+  border: none;
+  margin: 8px 0;
+  display: none;
+}
+[data-theme="geocities"] .geo-rainbow-hr { display: block; }
+
+/* NETSCAPE HORIZONTAL RULE */
+.ns-hr { height: 2px; background: #808080; border: none; margin: 4px 0; display: none; }
+[data-theme="netscape"] .ns-hr { display: block; border: 1px inset #a0a0a0; }
+
+/* DIVIDER */
+.divider { height: 1px; background: linear-gradient(90deg,transparent,var(--border-mid),transparent); margin: 4px 0; }
+
+/* FOOTER */
+footer {
+  margin-top: 12px; text-align: center;
+  padding: 12px;
+  border-top: 1px solid var(--border-mid);
+  font-size: 16px; color: var(--text-dim);
+}
+footer span { color: var(--accent); }
+[data-theme="netscape"] footer { font-family: Arial, sans-serif; font-size: 12px; border-color: #808080; }
+[data-theme="geocities"] footer { font-family: 'Comic Sans MS', cursive; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border-mid); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .ascii-logo { font-size: 10px; }
+  .theme-bar { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ THEME SWITCHER ═══ -->
+  
+
+<!-- MARQUEE BAR -->
+<div class="marquee-bar">
+  <span class="marquee-inner">
+    ★ WELCOME TO MY PORTFOLIO ★ &nbsp;&nbsp; [ LAST UPDATED: 2026 ] &nbsp;&nbsp; ★ BEST VIEWED IN 1024×768 ★ &nbsp;&nbsp; :: POWERED BY CAFFEINE AND STACK OVERFLOW :: &nbsp;&nbsp; ★ NO COOKIES · NO TRACKING · NO NONSENSE ★ &nbsp;&nbsp; &lt;!-- TODO: add more projects --&gt; &nbsp;&nbsp; ★ GUESTBOOK COMING SOON ★ &nbsp;&nbsp;
+  </span>
+</div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="site-title-row">
+      <pre class="ascii-logo" id="asciiLogo">
+ ██████╗ ███████╗██╗   ██╗
+ ██╔══██╗██╔════╝██║   ██║
+ ██║  ██║█████╗  ██║   ██║
+ ██║  ██║██╔══╝  ╚██╗ ██╔╝
+ ██████╔╝███████╗ ╚████╔╝
+ ╚═════╝ ╚══════╝  ╚═══╝  </pre>
+
+      <div class="header-info">
+        <div class="site-name" id="siteName">[ MIRAI.PORTFOLIO ]</div>
+        <div class="tagline">software engineer &amp; <span>builder of things</span><span class="blink">_</span></div>
+        <div class="netscape-uc">⚠ THIS PAGE IS UNDER CONSTRUCTION ⚠ — Netscape Navigator 4.0 Recommended</div>
+        <nav>
+          <a href="#about" class="active">~/about</a>
+          <a href="#projects">~/projects</a>
+          <a href="#experience">~/exp</a>
+          <a href="#skills">~/skills</a>
+          <a href="#contact">~/contact</a>
+        </nav>
+        <div class="uc-badge">
+          <span class="blink-icon">⚠</span> SITE UNDER ACTIVE DEVELOPMENT <span class="blink-icon">⚠</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span class="online">● ONLINE</span>
+    <span class="sep">|</span>
+    <span>STATUS: <span style="color:var(--accent)">AVAILABLE FOR HIRE</span></span>
+    <span class="sep">|</span>
+    <span>VISITORS:</span>
+    <span class="counter-display" id="counter">
+      <span class="counter-digit">0</span>
+      <span class="counter-digit">1</span>
+      <span class="counter-digit">3</span>
+      <span class="counter-digit">3</span>
+      <span class="counter-digit">3</span>
+      <span class="counter-digit">7</span>
+    </span>
+    <span class="sep">|</span>
+    <span class="hit">⚡ AVAILABLE: FULL-TIME / FREELANCE</span>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-grid">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- AVATAR PANEL -->
+      <div class="panel">
+        <div class="panel-title">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          PROFILE.DAT
+        </div>
+        <div class="panel-body avatar-box">
+          <!-- WINAMP LCD -->
+          <div class="winamp-lcd">
+            <span class="winamp-lcd-scroll">▶ NOW CODING: main.js — 03:47 ♫ YOUR_NAME.EXE</span>
+          </div>
+          <!-- WINAMP VIZ -->
+          <div class="winamp-viz">
+            <div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div>
+            <div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div>
+            <div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div>
+            <div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div>
+          </div>
+          <!-- GEOCITIES STARS -->
+          <div class="geo-stars">★ ☆ ★ ☆ ★</div>
+
+          <canvas class="pixel-avatar" id="avatarCanvas" width="80" height="80"></canvas>
+          <div class="dev-name">Francis Rey Betonio</div>
+          <div class="dev-role">// full-stack dev</div>
+          <div class="dev-loc">📍 Cebu City, PH</div>
+        </div>
+      </div>
+
+      <!-- QUICK NAV -->
+      <div class="panel">
+        <div class="panel-title">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          NAVIGATE.EXE
+        </div>
+        <ul class="side-menu">
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- SKILL BARS -->
+      <div class="panel" id="skills">
+        <div class="panel-title">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          SKILLS.DAT
+        </div>
+        <div class="panel-body">
+          <div class="skill-item">
+            <div class="skill-label"><span>JavaScript</span><span>90%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Python</span><span>85%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>TypeScript</span><span>80%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>React</span><span>88%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Node.js</span><span>82%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:82%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>SQL / DBs</span><span>75%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:75%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>DevOps</span><span>70%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:70%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>UI/UX</span><span>77%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:77%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content-col">
+
+      <!-- ABOUT / TERMINAL -->
+      <div class="panel" id="about">
+        <div class="panel-title">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span id="aboutTitle">TERMINAL — bash — 80×24</span>
+        </div>
+        <div class="panel-body">
+          <div class="terminal-hero-wrap">
+            <div class="terminal-hero" id="termHero">
+              <div><span class="prompt">user@portfolio:~$</span> <span class="cmd">whoami</span></div>
+              <div class="out out-accent">Francis Rey — Software Engineer</div>
+              <br>
+              <div><span class="prompt">user@portfolio:~$</span> <span class="cmd">cat about.txt</span></div>
+              <div class="out">
+                Hi! I'm a full-stack developer who loves building clean,<br>
+                fast, and meaningful software. I've been writing code since<br>
+                2024, and I still get excited every time something compiles.<br><br>
+                I specialize in <span class="out-accent">web apps, APIs, data pipelines, CI/CD, automation, infrastracture and developer tooling</span>.<br>
+                I care deeply about developer experience, performance, and<br>
+                shipping things that <span class="out-blue">actually work in production</span>.
+              </div>
+              <br>
+              <div><span class="prompt">user@portfolio:~$</span> <span class="cmd">cat interests.txt</span></div>
+              <div class="out">
+                → Shoegaze and Grunge<br>
+                → Command Line Interface / Terminal<br>
+                → Scripting<br>
+                → Data-driven projects<br>
+                → Systems programming &amp; low-level curiosity<br>
+                → Clean architecture &amp; good abstractions<br>
+                → GIS<br>
+                → Data Engineering and Analytics<br>
+                → AI/ML<br>
+                → CI/CD & ETL pipelines<br>
+                → Infra as Code<br>
+              </div>
+              <br>
+              <div><span class="prompt">user@portfolio:~$</span> <span class="cmd blink">_</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="geo-rainbow-hr">
+      <hr class="ns-hr">
+
+      <!-- PROJECTS -->
+      <div class="panel" id="projects">
+        <div class="panel-title">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          PROJECTS.DIR — [6 ITEMS]
+        </div>
+        <div class="panel-body">
+          <div class="projects-grid">
+
+            <div class="project-card">
+              <div class="project-tag">[featured]</div>
+              <div class="project-name">RIVER</div>
+              <div class="project-desc">A full-stack web platform that does something really impressive. Built from scratch, deployed to production, used by real humans.</div>
+              <div class="project-stack">
+                <span class="badge">React</span><span class="badge">Node.js</span><span class="badge">PostgreSQL</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-green">[ LIVE ]</a>
+                <a href="#" class="btn">[ GITHUB ]</a>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-tag">[open source]</div>
+              <div class="project-name">CLI TOOLKIT</div>
+              <div class="project-desc">A developer productivity tool for the command line. 200+ stars on GitHub. Scratched my own itch, others had the same itch.</div>
+              <div class="project-stack">
+                <span class="badge">Python</span><span class="badge">Click</span><span class="badge">PyPI</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-green">[ PYPI ]</a>
+                <a href="#" class="btn">[ GITHUB ]</a>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-tag">[side project]</div>
+              <div class="project-name">API GATEWAY LIB</div>
+              <div class="project-desc">A lightweight TypeScript library for building type-safe API clients. Zero dependencies, tree-shakeable, browser &amp; Node compatible.</div>
+              <div class="project-stack">
+                <span class="badge">TypeScript</span><span class="badge">npm</span><span class="badge">Vitest</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-green">[ NPM ]</a>
+                <a href="#" class="btn">[ GITHUB ]</a>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-tag">[personal]</div>
+              <div class="project-name">HOMELAB DASHBOARD</div>
+              <div class="project-desc">Self-hosted monitoring dashboard for my home server setup. Uptime tracking, metrics, alerts. Runs on a Raspberry Pi.</div>
+              <div class="project-stack">
+                <span class="badge">Go</span><span class="badge">Docker</span><span class="badge">Grafana</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn">[ GITHUB ]</a>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-tag">[hackathon]</div>
+              <div class="project-name">REALTIME COLLAB TOOL</div>
+              <div class="project-desc">Built in 48 hours. Real-time collaborative whiteboard with WebSockets. Won 2nd place at LocalHack 2023.</div>
+              <div class="project-stack">
+                <span class="badge">Socket.io</span><span class="badge">Canvas API</span><span class="badge">Redis</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-green">[ DEMO ]</a>
+                <a href="#" class="btn">[ GITHUB ]</a>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-tag">[wip]</div>
+              <div class="project-name">SOMETHING SECRET<span class="blink">_</span></div>
+              <div class="project-desc">Currently in stealth mode. Using Rust for the first time. Having opinions about memory management. Send help.</div>
+              <div class="project-stack">
+                <span class="badge">Rust</span><span class="badge">???</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn" style="color:var(--text-dim)">[COMING SOON]</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <hr class="geo-rainbow-hr">
+
+      <!-- EXPERIENCE -->
+      <div class="panel" id="experience">
+        <div class="panel-title">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          EXPERIENCE.LOG
+        </div>
+        <div class="panel-body">
+          <div class="exp-item">
+            <div class="exp-title">SOFTWARE DEVELOPER INTERN</div>
+            <div class="exp-company">Bayoa Analytics</div>
+            <div class="exp-date">// 2024</div>
+            <div class="exp-desc">Contributed in developing usable react components and written type-safe backend APIs</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-title">FULL-STACK DEVELOPER INTERN</div>
+            <div class="exp-company">Instant Crew</div>
+            <div class="exp-date">// 2026</div>
+            <div class="exp-desc">Intern at a seed-stage startup. Built the MVP and prototypes from scratch using React and Python/FastAPI. Wore many hats — dev, devops, and occasional designer.</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-title">SOFTWARE DEVELOPER INTERN</div>
+            <div class="exp-company">eComia</div>
+            <div class="exp-date">// 2026</div>
+            <div class="exp-desc">Built client websites and web apps. Learned the hard way why you should never push secrets into cloud. Discovered the joy of infrastracture and devops.</div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="geo-rainbow-hr">
+
+      <!-- TOOLS -->
+      <div class="panel" id="tools">
+        <div class="panel-title">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          TOOLS_OF_THE_TRADE.INI
+        </div>
+        <div class="panel-body">
+          <div class="tools-grid">
+            <div class="tool-chip">🐧 Linux</div>
+            <div class="tool-chip">🐙 Git / GitHub</div>
+            <div class="tool-chip">🐳 Docker</div>
+            <div class="tool-chip">☸ Kubernetes</div>
+            <div class="tool-chip">⚡ VS Code</div>
+            <div class="tool-chip">🌿 Neovim</div>
+            <div class="tool-chip">🔺 Vercel</div>
+            <div class="tool-chip">☁ AWS</div>
+            <div class="tool-chip">🔥 Firebase</div>
+            <div class="tool-chip">🐘 PostgreSQL</div>
+            <div class="tool-chip">🔴 Redis</div>
+            <div class="tool-chip">🍃 MongoDB</div>
+            <div class="tool-chip">🔁 GitHub Actions</div>
+            <div class="tool-chip">📦 Webpack / Vite</div>
+            <div class="tool-chip">🧪 Jest / Vitest</div>
+            <div class="tool-chip">🎨 Figma</div>
+            <div class="tool-chip">📡 Postman</div>
+            <div class="tool-chip">🖥 tmux</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="panel" id="contact">
+        <div class="panel-title">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          CONTACT.FORM
+        </div>
+        <div class="panel-body">
+          <p style="font-size:17px;color:var(--text-dim);margin-bottom:12px;">
+            // drop me a line. i read everything and reply to most things.
+          </p>
+          <div class="contact-grid">
+            <a href="mailto:you@email.com" class="contact-link">
+              <span class="icon">📧</span>
+              <div><span class="label">EMAIL</span>you@email.com</div>
+            </a>
+            <a href="https://github.com" target="_blank" class="contact-link">
+              <span class="icon">🐙</span>
+              <div><span class="label">GITHUB</span>github.com/yourhandle</div>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="contact-link">
+              <span class="icon">💼</span>
+              <div><span class="label">LINKEDIN</span>linkedin.com/in/yourname</div>
+            </a>
+            <a href="#" class="contact-link">
+              <span class="icon">🐦</span>
+              <div><span class="label">TWITTER / X</span>@yourhandle</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <hr class="geo-rainbow-hr">
+
+  <footer>
+    <span>&lt;/&gt;</span> coded by hand with <span>♥</span> and too much coffee &nbsp;|&nbsp;
+    <span>©</span> 2024 YOUR_NAME &nbsp;|&nbsp;
+    <span>NO COOKIES</span> &nbsp;|&nbsp; validated: <span>mostly</span>
+  </footer>
+
+</div>
+
+<script>
+// ── PIXEL AVATAR (theme-aware) ──
+function drawAvatar(theme) {
+  const canvas = document.getElementById('avatarCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 80, 80);
+  const S = 10;
+  const palettes = {
+    matrix:    { 1:'#00ff41', 2:'#c8a070', 3:'#1a3a2a', 4:'#ffff00', 5:'#0a0a0f' },
+    winamp:    { 1:'#75e83a', 2:'#d4a070', 3:'#2a3a1a', 4:'#e8e83a', 5:'#1a1a1a' },
+    netscape:  { 1:'#000080', 2:'#e8c090', 3:'#c0c0c0', 4:'#cc3300', 5:'#808080' },
+    geocities: { 1:'#ff00ff', 2:'#ffcc88', 3:'#220044', 4:'#00ffff', 5:'#000033' },
+  };
+  const p = palettes[theme] || palettes.matrix;
+  const sprite = [
+    [0,0,1,1,1,1,0,0],
+    [0,1,1,1,1,1,1,0],
+    [0,1,2,2,2,2,1,0],
+    [0,0,2,4,4,2,0,0],
+    [0,0,2,2,2,2,0,0],
+    [0,3,3,3,3,3,3,0],
+    [0,3,3,3,3,3,3,0],
+    [0,3,0,0,0,0,3,0],
+  ];
+  sprite.forEach((row, y) => row.forEach((v, x) => {
+    if (v && p[v]) { ctx.fillStyle = p[v]; ctx.fillRect(x*S, y*S, S, S); }
+  }));
+}
+drawAvatar('matrix');
+
+// ── THEME SWITCHER ──
+const asciiLogos = {
+  matrix: ` ██████╗ ███████╗██╗   ██╗
+ ██╔══██╗██╔════╝██║   ██║
+ ██║  ██║█████╗  ██║   ██║
+ ██║  ██║██╔══╝  ╚██╗ ██╔╝
+ ██████╔╝███████╗ ╚████╔╝
+ ╚═════╝ ╚══════╝  ╚═══╝  `,
+  winamp: ` █████╗ ███╗   ███╗██████╗
+ ██╔══██╗████╗ ████║██╔══██╗
+ ███████║██╔████╔██║██████╔╝
+ ██╔══██║██║╚██╔╝██║██╔═══╝
+ ██║  ██║██║ ╚═╝ ██║██║
+ ╚═╝  ╚═╝╚═╝     ╚═╝╚═╝    `,
+  netscape: `NETSCAPE\nNAVIGATOR\nPORTFOLIO`,
+  geocities: ` ██████╗ ███████╗ ██████╗
+ ██╔════╝ ██╔════╝██╔═══██╗
+ ██║  ███╗█████╗  ██║   ██║
+ ██║   ██║██╔══╝  ██║   ██║
+ ╚██████╔╝███████╗╚██████╔╝
+  ╚═════╝ ╚══════╝ ╚═════╝  `,
+};
+
+const siteNames = {
+  matrix:    '[ DEV.PORTFOLIO ]',
+  winamp:    '[ WINAMP EDITION ]',
+  netscape:  'Welcome to My Homepage!',
+  geocities: '★ MY PORTFOLIO PAGE ★',
+};
+
+function setTheme(theme, btn) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('asciiLogo').textContent = asciiLogos[theme];
+  document.getElementById('siteName').textContent = siteNames[theme];
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  drawAvatar(theme);
+  localStorage.setItem('portfolioTheme', theme);
+}
+
+// ── RESTORE SAVED THEME ──
+const saved = localStorage.getItem('portfolioTheme');
+if (saved && saved !== 'matrix') {
+  const btn = document.querySelector(`[data-theme="${saved}"]`);
+  if (btn) setTheme(saved, btn);
+}
+
+// ── VISITOR COUNTER ──
+const digits = document.querySelectorAll('.counter-digit');
+const str = String(13337 + Math.floor(Math.random() * 500)).padStart(6, '0');
+setTimeout(() => str.split('').forEach((d, i) => digits[i].textContent = d), 800);
+
+// ── SMOOTH SCROLL + ACTIVE NAV ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+});
+</script>
+</body>
+</html>
