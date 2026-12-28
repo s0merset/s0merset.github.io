@@ -72,13 +72,22 @@ button.chip{cursor:pointer;border-color:var(--link)}button.chip:hover,.chip.sel{
 <nav style="margin-bottom:2.5rem"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 
 <h1>Francis Rey Betonio</h1>
-<p>Full-stack developer in Cebu City. I take products from idea to deployment, across web, mobile and back-end systems.</p>
+<p>I help businesses eliminate operational bottlenecks through custom software, workflow automation and reliable infrastructure.</p>
 </div>
 </header>
 <main class="w">
+<section id="problems"><h2>Sound familiar?</h2>
+<p>From business process automation to full application development, I build technology that solves real operational problems. Pick the one that sounds like you.</p>
+<div class="asks">
+<button type="button">Are there repetitive tasks in your business that take hours but could be automated?</button>
+<button type="button">Is your team spending more time managing spreadsheets than running the business?</button>
+<button type="button">Are your existing systems making operations more complicated than they need to be?</button>
+<button type="button">Is your business growing while your internal systems are not keeping up?</button>
+</div></section>
 <section id="projects"><h2>Projects</h2>
-<article class="row"><div><h3>Fundo</h3><small>Go, PostgreSQL, JavaScript</small></div><div>
-<p>A management system for cooperatives, now used by two co-ops for administrative tasks.</p>
+<article class="row star"><div><h3>Fundo</h3><small>Go, PostgreSQL, JavaScript</small></div><div>
+<span class="badge">In real use by two cooperatives</span>
+<p><strong>The problem:</strong> co-ops juggle loans, member records, share capital and accounting. <strong>The result:</strong> a working system that two cooperatives now use for their administrative tasks.</p>
 <ul><li>Staff review documents, approve loans and release them through role-based workflows.</li><li>A member mobile app, still a prototype, covers applications, savings, share capital and loans.</li></ul>
 <div class="links"><a href="https://s0merset.github.io/fundo-admin/" target="_blank" rel="noopener">Try the admin demo</a><a href="https://s0merset.github.io/fundo-prototype/" target="_blank" rel="noopener">See the mobile prototype</a></div></div></article>
 <article class="row"><div><h3>Instant Crew</h3><small>On-demand staffing platform</small></div><div>
@@ -162,6 +171,14 @@ document.querySelector('#contact .links').before(f);
 const [n,m]=f.querySelectorAll('input,textarea'),a=f.querySelector('a');
 f.oninput=()=>{a.href='mailto:fsbetonio@up.edu.ph?subject='+encodeURIComponent('Hello from '+(n.value||'your portfolio'))+'&body='+encodeURIComponent(m.value)};
 })();
+</script>
+<style>
+.proof{font-size:1.05rem!important;border-left:4px solid var(--link);padding-left:.8rem}header .proof a{color:var(--link);font-weight:600}
+.asks{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem}.asks button{font:600 1.05rem/1.4 "Source Sans 3",sans-serif;text-align:left;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:1rem;cursor:pointer;transition:.25s}.asks button:hover{border-color:var(--link);transform:translateY(-4px)}
+.badge{display:inline-block;background:var(--link);color:var(--bg);font-weight:600;border-radius:99px;padding:.15rem .8rem;margin-bottom:.6rem}article.row.star{border:3px solid var(--link)}
+</style>
+<script>
+document.querySelectorAll('.asks button').forEach(b=>b.onclick=()=>{const m=document.querySelector('.say textarea');m.value=b.textContent+' Yes, and I would like your help. ';m.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#contact').scrollIntoView({behavior:'smooth'})});
 </script>
 </body>
 </html>
