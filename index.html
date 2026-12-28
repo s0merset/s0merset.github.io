@@ -41,6 +41,31 @@ main.w,footer.w{width:calc(100% - 1.5rem);border-radius:6px}
 main.w{margin-top:38vh;padding-bottom:2.5rem}section:first-child{padding-top:2rem}
 footer.w{margin-top:1rem;margin-bottom:1rem;padding-bottom:.5rem}
 </style>
+<style>
+body::before{inset:-4%;transform:translate3d(var(--mx,0),var(--my,0),0) scale(1.03);transition:transform .25s ease-out}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}header,main,footer{position:relative;z-index:1}
+#bar{position:fixed;top:env(safe-area-inset-top,0);left:0;height:4px;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,#1c5289,#7fc3e8);z-index:20}
+#dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);margin-bottom:calc(env(safe-area-inset-bottom,0px) + .75rem);display:flex;gap:.15rem;padding:.3rem;border-radius:99px;background:#12294aee;z-index:15;white-space:nowrap}
+#dock a,#dock button{color:#f4ecd8;background:none;border:0;font:600 .85rem "Source Sans 3",sans-serif;padding:.4rem .6rem;border-radius:99px;text-decoration:none;cursor:pointer;transition:.25s}
+#dock .on{background:#f4ecd8;color:#12294a}
+main{padding-bottom:4rem!important}footer{margin-bottom:5rem!important}
+h1{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}header p{animation:rise .9s .15s both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.type{font:600 1.3rem "Shippori Mincho",serif;color:var(--link);min-height:2rem;margin-bottom:.5rem}.type::after{content:"|";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:1rem}.stats b{display:block;font:800 2.4rem/1.1 "Shippori Mincho",serif;color:var(--link)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+article.row{border:1.5px solid var(--line);border-radius:10px;padding:1.4rem;margin-bottom:1rem;background:radial-gradient(circle at var(--x,50%) var(--y,-40%),color-mix(in srgb,var(--link) 18%,transparent),transparent 60%),var(--bg)}
+article.row.in:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);box-shadow:0 14px 30px #0b1c3a40;transition:box-shadow .3s,transform .1s}
+article.row.off{display:none}
+.links a{border:1.5px solid var(--link);border-radius:99px;padding:.3rem .9rem;text-decoration:none;transition:.25s}.links a:hover{background:var(--link);color:var(--bg);transform:translateY(-2px)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem}
+.chip{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:.2rem .8rem;font:inherit;font-size:.95rem;transition:.2s}
+button.chip{cursor:pointer;border-color:var(--link)}button.chip:hover,.chip.sel{background:var(--link);color:var(--bg)}span.chip:hover{transform:translateY(-3px) rotate(-2deg)}
+.rip{position:fixed;width:14px;height:14px;margin:-7px;border:2px solid var(--link);border-radius:50%;pointer-events:none;z-index:30;animation:rip .7s ease-out forwards}
+@keyframes rip{to{transform:scale(6);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <header><div class="w">
@@ -66,6 +91,7 @@ footer.w{margin-top:1rem;margin-bottom:1rem;padding-bottom:.5rem}
 <div class="links"><a href="https://github.com/s0merset/River" target="_blank" rel="noopener">View the code</a></div></div></article>
 </section>
 <section id="experience"><h2>Experience</h2>
+<div class="row"><div><h3>Freelancer</h3><small>Independent work</small></div><p>Freelance project work for clients.</p></div>
 <div class="row"><div><h3>eComia</h3><small>Software Developer Intern<br>June to August 2026</small></div><p>Delivered a centralized asset inventory platform for IT and HR teams with predictive analytics, fixed application bugs and owned CI/CD pipelines.</p></div>
 <div class="row"><div><h3>Instant Crew</h3><small>Software Developer / R&amp;D Intern<br>January to April 2026</small></div><p>Shipped features end to end and automated market research with n8n and Zapier.</p></div>
 <div class="row"><div><h3>Bayoa Analytics</h3><small>Software Developer Intern<br>September to November 2024</small></div><p>Built responsive front-end components, debugged the back end and helped implement database schemas.</p></div>
@@ -82,6 +108,61 @@ footer.w{margin-top:1rem;margin-bottom:1rem;padding-bottom:.5rem}
 </section>
 </main>
 <footer class="w"><p>Francis Rey Betonio, 2026. Background: Katsushika Hokusai, The Great Wave off Kanagawa, about 1831.</p></footer>
+<div id="bar"></div><canvas id="fx" aria-hidden="true"></canvas>
+<nav id="dock" aria-label="Quick navigation"><a href="#projects">Projects</a><a href="#experience">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="mode" aria-label="Switch light or dark">◐</button><button id="up" aria-label="Back to top">↑</button></nav>
+<script>
+(()=>{
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],R=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(t,c,x)=>{const n=document.createElement(t);n.className=c;if(x)n.textContent=x;return n};
+const intro=$('header p'),ty=el('div','type');intro.before(ty);
+const roles=['Full-stack developer','Freelancer','AI automation builder','Back-end with Go and Node.js','Computer Science student'];
+if(calm)ty.textContent=roles[0];else{let r=0,i=0,d=1;(function tick(){i+=d;ty.textContent=roles[r].slice(0,i);let w=d>0?70:35;if(i===roles[r].length){d=-1;w=1600}else if(i===0){d=1;r=(r+1)%roles.length}setTimeout(tick,w)})()}
+
+const cards=$$('article.row'),used={};
+cards.forEach(c=>{const t=$('small',c).textContent.split(', ');c.tags=t;if(t.length>1)t.forEach(x=>used[x]=1)});
+const bar=el('div','chips');$('#projects h2').after(bar);
+const pick=t=>{cards.forEach(c=>c.classList.toggle('off',t!=='All'&&!c.tags.includes(t)));$$('button.chip').forEach(b=>{const s=b.textContent===t;b.classList.toggle('sel',s);b.setAttribute('aria-pressed',s)})};
+const btn=t=>{const b=el('button','chip',t);b.type='button';return b};
+['All',...Object.keys(used)].forEach(t=>{const b=btn(t);b.onclick=()=>pick(t);bar.append(b)});
+$$('#skills .row').slice(0,3).forEach(row=>{const p=$('p',row),w=el('div','chips');p.textContent.split(', ').forEach(s=>{if(used[s]){const b=btn(s);b.title='Show projects using '+s;b.onclick=()=>{pick(s);$('#projects').scrollIntoView({behavior:'smooth'})};w.append(b)}else w.append(el('span','chip',s))});p.replaceWith(w)});
+pick('All');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('h2,.row').forEach(n=>{n.classList.add('rv');io.observe(n)});
+cards.forEach(c=>{c.onpointermove=e=>{if(calm||e.pointerType!=='mouse')return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');c.style.setProperty('--rx',(.5-y)*4+'deg');c.style.setProperty('--ry',(x-.5)*4+'deg')}});
+const mail=$('#contact a[href^="mailto"]'),cp=btn('Copy email');mail.parentElement.append(' ',cp);
+cp.onclick=()=>{const done=ok=>{cp.textContent=ok?'Copied':'Select the address to copy';setTimeout(()=>cp.textContent='Copy email',2000)};navigator.clipboard?navigator.clipboard.writeText('fsbetonio@up.edu.ph').then(()=>done(true),()=>done(false)):done(false)};
+const scroll=()=>{const h=R.scrollHeight-innerHeight;$('#bar').style.transform='scaleX('+(h?scrollY/h:0)+')';let cur;$$('main section').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.id});$$('#dock a').forEach(a=>a.classList.toggle('on',a.hash==='#'+cur))};
+addEventListener('scroll',scroll,{passive:true});scroll();
+$('#up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$('#mode').onclick=()=>{const dark=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;R.dataset.theme=dark?'light':'dark'};
+if(calm)return;
+const cv=$('#fx'),g=cv.getContext('2d');let W,H,px=-999,py=-999;
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener('resize',size);
+const P=Array.from({length:Math.min(90,innerWidth/12)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+1,v:Math.random()*.5+.2,a:Math.random()*6}));
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;R.style.setProperty('--mx',(.5-px/W)*24+'px');R.style.setProperty('--my',(.5-py/H)*16+'px')});
+addEventListener('pointerdown',e=>{const s=el('span','rip');s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);setTimeout(()=>s.remove(),750)});
+(function draw(){g.clearRect(0,0,W,H);g.fillStyle='#fff';g.strokeStyle='#1c528966';P.forEach(p=>{p.a+=.02;p.y-=p.v;p.x+=Math.sin(p.a)*.4;const dx=p.x-px,dy=p.y-py,d=Math.hypot(dx,dy);if(d<90&&d){p.x+=dx/d*2.5;p.y+=dy/d*2.5}if(p.y<-5){p.y=H+5;p.x=Math.random()*W}g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill();g.stroke()});requestAnimationFrame(draw)})();
+})();
+</script>
+<style>
+#experience .row{position:relative;border-top:0;border-left:3px solid var(--line);margin-left:.5rem;padding-left:1.6rem;transition:opacity .7s,transform .7s,border-color .3s}
+#experience .row::before{content:"";position:absolute;left:-10px;top:1.7rem;width:11px;height:11px;border-radius:50%;background:var(--bg);border:3px solid var(--link);transition:.3s}
+#experience .row:hover{border-left-color:var(--link)}#experience .row:hover::before{background:var(--link);transform:scale(1.35)}
+.tide{height:22px;margin:.5rem -1.25rem 0;background:var(--link);opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='22'%3E%3Cpath d='M0 12Q20 0 40 12T80 12' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='22'%3E%3Cpath d='M0 12Q20 0 40 12T80 12' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") repeat-x;animation:tide 3s linear infinite}
+@keyframes tide{to{-webkit-mask-position:80px 0;mask-position:80px 0}}
+.say{display:grid;gap:.6rem;max-width:32rem;margin:0 0 1.2rem}.say input,.say textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:.55rem .8rem}.say :focus{outline:3px solid var(--link)}
+.say a{justify-self:start;background:var(--link);color:var(--bg);border-radius:99px;padding:.45rem 1.2rem;text-decoration:none;font-weight:600}
+@media (prefers-reduced-motion:reduce){.tide{animation:none}}
+</style>
+<script>
+(()=>{
+document.querySelectorAll('main section h2').forEach(h=>{const t=document.createElement('div');t.className='tide';t.setAttribute('aria-hidden','true');h.after(t)});
+const f=document.createElement('div');f.className='say';f.innerHTML='<input aria-label="Your name" placeholder="Your name"><textarea aria-label="Your message" rows="3" placeholder="Tell me about the role or project"></textarea><a href="mailto:fsbetonio@up.edu.ph">Open in your email app</a>';
+document.querySelector('#contact .links').before(f);
+const [n,m]=f.querySelectorAll('input,textarea'),a=f.querySelector('a');
+f.oninput=()=>{a.href='mailto:fsbetonio@up.edu.ph?subject='+encodeURIComponent('Hello from '+(n.value||'your portfolio'))+'&body='+encodeURIComponent(m.value)};
+})();
+</script>
 </body>
 </html>
 
